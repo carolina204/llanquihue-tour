@@ -2,106 +2,69 @@
 
 Autor: CAROLINA ANZA BELMAR
 
-## Descripcion
+## Objetivo de la semana 6
 
-Aplicacion de consola en Java para gestionar tours de Llanquihue Tour.
-Lee datos desde un archivo externo, los almacena en un ArrayList,
-muestra todos los tours, filtra por tipo y permite buscar por nombre.
+Implementar una jerarquia de servicios turisticos mediante
+herencia simple, reutilizando atributos y comportamientos.
 
-## Paquetes y clases
+## Clases de la actividad
 
-- model: Tour, Destino y Operador.
-- data: GestorDatos, encargado de leer y validar el archivo.
-- service: CatalogoTours, componente reutilizable para agregar,
-  listar, buscar y filtrar tours, evitando nombres duplicados.
-- ui: Main, punto de entrada de la aplicacion.
+### Paquete model
 
-## Relaciones y validaciones
+- ServicioTuristico: clase base con nombre y duracionHoras.
+- RutaGastronomica: agrega numeroDeParadas.
+- PaseoLacustre: agrega tipoEmbarcacion.
+- ExcursionCultural: agrega lugarHistorico.
 
-Tour contiene un Destino y un Operador.
-Las clases del modelo tienen atributos privados, constructores,
-getters, setters y toString().
+Las tres subclases extienden ServicioTuristico, llaman a su
+constructor mediante super(...) y sobrescriben toString()
+para mostrar su informacion completa.
 
-Se validan textos obligatorios, precios positivos, telefonos
-y objetos asociados. Los registros incorrectos se informan
-por linea y se omiten mediante try-catch.
+### Paquete data
 
-## Estructura
+- GestorServicios: crea y muestra dos objetos de cada subclase.
 
-```text
-src/
-  model/
-    Tour.java
-    Destino.java
-    Operador.java
-  data/
-    GestorDatos.java
-  service/
-    CatalogoTours.java
-  ui/
-    Main.java
-resources/
-  tours.txt
-LlanquihueTourApp.jar
-LlanquihueTourLib.jar
-README.md
-```
+### Paquete ui
 
-## Archivo de datos
+- Main: inicia la demostracion llamando a GestorServicios.
 
-Cada linea de tours.txt contiene siete campos separados por
-punto y coma:
-
-nombre;tipo;precio;destino;comuna;operador;telefono
-
-Los registros incluidos son ficticios.
+Se conservan tambien las clases y recursos de semanas anteriores.
 
 ## Requisitos
 
-JDK 23 para compilar y ejecutar.
-IntelliJ IDEA para trabajar con el proyecto.
+JDK 23 e IntelliJ IDEA.
 
-## Ejecutar desde IntelliJ IDEA
+## Ejecutar la actividad
 
-1. Abrir la carpeta LlanquihueTourApp.
-2. Seleccionar JDK 23.
+1. Abrir la carpeta LlanquihueTourApp en IntelliJ IDEA.
+2. Seleccionar el JDK 23.
 3. Abrir src/ui/Main.java.
-4. Ejecutar el metodo main.
-5. Escribir el nombre de un tour y presionar Enter.
+4. Pulsar el triangulo verde junto a main y seleccionar Run.
 
-El directorio de trabajo debe ser la carpeta principal del proyecto.
+## Resultado esperado
 
-## Compilar
+La consola muestra seis servicios:
+
+- Dos rutas gastronomicas.
+- Dos paseos lacustres.
+- Dos excursiones culturales.
+
+Cada servicio muestra nombre, duracion y su atributo especifico.
+Esta demostracion no utiliza colecciones ni instanceof.
+
+## Compilar y ejecutar desde una terminal
 
 Desde la carpeta principal:
 
 ```text
 javac -encoding UTF-8 -d build src/model/*.java src/service/*.java src/data/*.java src/ui/*.java
+java -cp build ui.Main
 ```
 
-## Crear y ejecutar la distribucion
+## Archivos de semanas anteriores
 
-```text
-jar --create --file LlanquihueTourApp.jar --main-class ui.Main -C build .
-java -jar LlanquihueTourApp.jar resources/tours.txt
-```
+resources/tours.txt y los archivos JAR publicados anteriormente
+corresponden a la semana 5.
 
-Distribuir LlanquihueTourApp.jar junto con la carpeta resources.
-
-## Libreria personalizada
-
-LlanquihueTourLib.jar contiene las clases del modelo y CatalogoTours
-para reutilizarlas en otras aplicaciones.
-No es un ejecutable independiente.
-
-Para generarla despues de compilar:
-
-```text
-jar --create --file LlanquihueTourLib.jar -C build model -C build service
-```
-
-## Prueba de funcionamiento
-
-Se comprobo la ejecucion del archivo JAR:
-carga cinco tours, muestra dos gastronomicos y encuentra
-SaboresDelLago al buscar por nombre.
+Para ejecutar la actividad de semana 6, utilizar ui.Main
+segun las instrucciones anteriores.
