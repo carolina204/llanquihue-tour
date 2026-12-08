@@ -2,69 +2,49 @@
 
 Autor: CAROLINA ANZA BELMAR
 
-## Objetivo de la semana 6
+## Semana 7: Polimorfismo y colecciones genericas
 
-Implementar una jerarquia de servicios turisticos mediante
-herencia simple, reutilizando atributos y comportamientos.
+Se amplio la jerarquia de servicios turisticos mediante
+una coleccion List<ServicioTuristico> que almacena seis objetos:
+dos rutas gastronomicas, dos paseos lacustres y dos excursiones
+culturales.
 
-## Clases de la actividad
+ServicioTuristico define mostrarInformacion().
+RutaGastronomica, PaseoLacustre y ExcursionCultural sobrescriben
+este metodo con @Override y muestran su informacion especifica.
 
-### Paquete model
+GestorServicios recorre la coleccion con un for-each.
+Desde una referencia ServicioTuristico se invoca
+mostrarInformacion(), ejecutandose la version de cada subclase.
+No se utiliza instanceof.
 
-- ServicioTuristico: clase base con nombre y duracionHoras.
-- RutaGastronomica: agrega numeroDeParadas.
-- PaseoLacustre: agrega tipoEmbarcacion.
-- ExcursionCultural: agrega lugarHistorico.
+## Paquetes
 
-Las tres subclases extienden ServicioTuristico, llaman a su
-constructor mediante super(...) y sobrescriben toString()
-para mostrar su informacion completa.
+- model: ServicioTuristico y sus tres subclases.
+- data: GestorServicios, que crea y recorre la coleccion.
+- ui: Main, que inicia la demostracion.
 
-### Paquete data
+Se conservan las clases y recursos de semanas anteriores.
 
-- GestorServicios: crea y muestra dos objetos de cada subclase.
+## Ejecutar
 
-### Paquete ui
+Requiere JDK 23.
 
-- Main: inicia la demostracion llamando a GestorServicios.
+En IntelliJ IDEA, abrir el proyecto LlanquihueTourApp,
+seleccionar JDK 23 y ejecutar src/ui/Main.java.
 
-Se conservan tambien las clases y recursos de semanas anteriores.
-
-## Requisitos
-
-JDK 23 e IntelliJ IDEA.
-
-## Ejecutar la actividad
-
-1. Abrir la carpeta LlanquihueTourApp en IntelliJ IDEA.
-2. Seleccionar el JDK 23.
-3. Abrir src/ui/Main.java.
-4. Pulsar el triangulo verde junto a main y seleccionar Run.
-
-## Resultado esperado
-
-La consola muestra seis servicios:
-
-- Dos rutas gastronomicas.
-- Dos paseos lacustres.
-- Dos excursiones culturales.
-
-Cada servicio muestra nombre, duracion y su atributo especifico.
-Esta demostracion no utiliza colecciones ni instanceof.
-
-## Compilar y ejecutar desde una terminal
-
-Desde la carpeta principal:
+Desde una terminal en la carpeta principal:
 
 ```text
 javac -encoding UTF-8 -d build src/model/*.java src/service/*.java src/data/*.java src/ui/*.java
 java -cp build ui.Main
 ```
 
-## Archivos de semanas anteriores
+## Resultado esperado
 
-resources/tours.txt y los archivos JAR publicados anteriormente
-corresponden a la semana 5.
+Se muestran seis servicios con nombre, duracion y los datos
+especificos de cada subclase.
 
-Para ejecutar la actividad de semana 6, utilizar ui.Main
-segun las instrucciones anteriores.
+Los archivos JAR anteriores corresponden a la semana 5.
+Para esta actividad se debe ejecutar ui.Main desde el codigo
+actualizado o compilar siguiendo las instrucciones anteriores.

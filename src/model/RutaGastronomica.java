@@ -33,5 +33,9 @@ public class RutaGastronomica extends ServicioTuristico {
     public String toString() {
         return "Ruta gastronomica: " + super.toString()
                 + ", Paradas: " + numeroDeParadas;
+    }    /** Muestra la informacion especifica de este servicio. */
+    @Override
+    public void mostrarInformacion() {
+        System.out.println(toString());
     }
 }

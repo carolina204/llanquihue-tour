@@ -33,5 +33,9 @@ public class PaseoLacustre extends ServicioTuristico {
     public String toString() {
         return "Paseo lacustre: " + super.toString()
                 + ", Embarcacion: " + tipoEmbarcacion;
+    }    /** Muestra la informacion especifica de este servicio. */
+    @Override
+    public void mostrarInformacion() {
+        System.out.println(toString());
     }
 }

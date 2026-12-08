@@ -33,5 +33,9 @@ public class ExcursionCultural extends ServicioTuristico {
     public String toString() {
         return "Excursion cultural: " + super.toString()
                 + ", Lugar historico: " + lugarHistorico;
+    }    /** Muestra la informacion especifica de este servicio. */
+    @Override
+    public void mostrarInformacion() {
+        System.out.println(toString());
     }
 }

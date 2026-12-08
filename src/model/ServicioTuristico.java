@@ -47,5 +47,8 @@ public class ServicioTuristico {
     public String toString() {
         return "Nombre: " + nombre
                 + ", Duracion: " + duracionHoras + " horas";
+    }    /** Muestra los datos del servicio. */
+    public void mostrarInformacion() {
+        System.out.println(toString());
     }
 }
