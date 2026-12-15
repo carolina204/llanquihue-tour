@@ -3,7 +3,7 @@ package model;
 /**
  * Representa un paseo turistico por un lago.
  */
-public class PaseoLacustre extends ServicioTuristico {
+public class PaseoLacustre extends ServicioTuristico implements Registrable {
 
     private String tipoEmbarcacion;
 
@@ -37,5 +37,12 @@ public class PaseoLacustre extends ServicioTuristico {
     @Override
     public void mostrarInformacion() {
         System.out.println(toString());
+    }
+    /**
+     * Devuelve el resumen del paseo para mostrarlo en pantalla.
+     */
+    @Override
+    public String mostrarResumen() {
+        return toString();
     }
 }

@@ -3,7 +3,7 @@ package model;
 /**
  * Representa una ruta gastronomica con varias paradas.
  */
-public class RutaGastronomica extends ServicioTuristico {
+public class RutaGastronomica extends ServicioTuristico implements Registrable {
 
     private int numeroDeParadas;
 
@@ -37,5 +37,12 @@ public class RutaGastronomica extends ServicioTuristico {
     @Override
     public void mostrarInformacion() {
         System.out.println(toString());
+    }
+    /**
+     * Devuelve el resumen de la ruta para mostrarlo en pantalla.
+     */
+    @Override
+    public String mostrarResumen() {
+        return toString();
     }
 }

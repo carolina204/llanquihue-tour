@@ -1,17 +1,17 @@
 package ui;
 
-import data.GestorServicios;
+import javax.swing.SwingUtilities;
 
 /**
- * Ejecuta las pruebas de la semana 6.
+ * Inicia la interfaz grafica de Llanquihue Tour.
  */
 public class Main {
 
-    /** Muestra los seis servicios turisticos. */
+    /** Abre el menu en el hilo de eventos de Swing. */
     public static void main(String[] args) {
-        System.out.println("SERVICIOS DE LLANQUIHUE TOUR\n");
-
-        GestorServicios gestor = new GestorServicios();
-        gestor.mostrarServiciosDePrueba();
+        SwingUtilities.invokeLater(() -> {
+            VentanaServicios ventana = new VentanaServicios();
+            ventana.iniciar();
+        });
     }
 }

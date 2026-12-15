@@ -3,7 +3,7 @@ package model;
 /**
  * Representa una excursion a un lugar historico.
  */
-public class ExcursionCultural extends ServicioTuristico {
+public class ExcursionCultural extends ServicioTuristico implements Registrable {
 
     private String lugarHistorico;
 
@@ -37,5 +37,12 @@ public class ExcursionCultural extends ServicioTuristico {
     @Override
     public void mostrarInformacion() {
         System.out.println(toString());
+    }
+    /**
+     * Devuelve el resumen de la excursion.
+     */
+    @Override
+    public String mostrarResumen() {
+        return toString();
     }
 }
